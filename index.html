@@ -63,6 +63,7 @@
 
     <!-- FIREBASE SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
     <div id="metaPixelContainer"></div>
@@ -247,7 +248,7 @@
         .dual-input-switch { display: flex; gap: 6px; margin-bottom: 6px; }
         .btn-switch-opt { padding: 4px 10px; border-radius: var(--radius-sm); font-size: 0.75rem; font-weight: 800; background: var(--bg-subtle); color: var(--brand-dark); cursor: pointer; }
         .btn-switch-opt.active { background: var(--brand-green); color: white; }
-        .btn-submit-action { width: 100%; padding: 12px; background: var(--brand-green); color: white; font-weight: 800; border-radius: var(--radius-md); font-size: 0.95rem; text-align: center; }
+        .btn-submit-action { width: 100%; padding: 12px; background: var(--brand-green); color: white; font-weight: 800; border-radius: var(--radius-md); font-size: 0.95rem; text-align: center; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 
         /* Footer & Social Media Icons with SVG */
         .footer { background: var(--brand-dark); color: #C0D1C7; padding: 50px 0 30px 0; border-top: 4px solid var(--brand-gold); }
@@ -274,19 +275,21 @@
         .adm-brand-text h2 { color: white; font-size: 1.15rem; font-weight: 900; line-height: 1.1; }
         .adm-brand-text span { font-size: 0.72rem; color: var(--brand-gold); font-weight: 700; letter-spacing: 1px; }
 
-        .adm-nav-list { display: flex; flex-direction: column; gap: 4px; }
+        .adm-nav-list { display: flex; flex-direction: column; gap: 6px; }
         .adm-nav-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.9rem; color: #A3BCB0; cursor: pointer; transition: var(--transition); }
         .adm-nav-item:hover { background: var(--adm-sidebar-hover); color: white; }
-        .adm-nav-item.active { background: var(--adm-sidebar-active); color: white; border-right: 4px solid var(--brand-gold); }
+        .adm-nav-item.active { background: var(--adm-sidebar-active); color: white; border-right: 4px solid var(--brand-gold); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
         .adm-nav-link-inner { display: flex; align-items: center; gap: 12px; }
+        .adm-nav-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; }
 
         .adm-submenu { display: none; flex-direction: column; gap: 4px; padding: 6px 14px 6px 10px; margin: 4px 10px 6px 10px; background: rgba(255,255,255,0.04); border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.06); }
         .adm-submenu.open { display: flex; }
-        .adm-sub-item { padding: 7px 12px; font-size: 0.82rem; color: #9EBAAE; font-weight: 700; border-radius: 6px; cursor: pointer; }
+        .adm-sub-item { padding: 7px 12px; font-size: 0.82rem; color: #9EBAAE; font-weight: 700; border-radius: 6px; cursor: pointer; transition: var(--transition); }
         .adm-sub-item:hover { color: white; background: var(--adm-sidebar-hover); }
 
         .adm-sidebar-bottom { padding: 20px; border-top: 1px solid rgba(255,255,255,0.08); }
-        .adm-btn-logout { width: 100%; padding: 11px; background: rgba(217, 56, 58, 0.15); color: #FF7B7B; border: 1px solid rgba(217, 56, 58, 0.3); border-radius: var(--radius-md); font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .adm-btn-logout { width: 100%; padding: 11px; background: rgba(217, 56, 58, 0.15); color: #FF7B7B; border: 1px solid rgba(217, 56, 58, 0.3); border-radius: var(--radius-md); font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); }
+        .adm-btn-logout:hover { background: rgba(217, 56, 58, 0.3); color: #fff; }
 
         .adm-main-body { flex: 1; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; background: var(--adm-bg); }
         .adm-topbar { background: var(--adm-card-bg); padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--adm-border); position: sticky; top: 0; z-index: 90; }
@@ -295,29 +298,88 @@
         .adm-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--brand-gold); background:#fff; }
         .adm-user-name { font-weight: 800; font-size: 0.88rem; color: var(--adm-text); }
         
-        .adm-icon-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--adm-bg); display: flex; align-items: center; justify-content: center; color: var(--adm-text); position: relative; border: 1px solid var(--adm-border); cursor: pointer; }
-        .adm-icon-badge { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; background: var(--danger); color: white; border-radius: 50%; font-size: 0.65rem; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+        .adm-icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--adm-bg); display: flex; align-items: center; justify-content: center; color: var(--adm-text); position: relative; border: 1px solid var(--adm-border); cursor: pointer; transition: var(--transition); }
+        .adm-icon-btn:hover { background: var(--brand-gold-light); color: var(--brand-dark); border-color: var(--brand-gold); }
+        .adm-icon-badge { position: absolute; top: 0px; right: 0px; min-width: 18px; height: 18px; padding: 0 4px; background: var(--danger); color: white; border-radius: 999px; font-size: 0.65rem; font-weight: 900; display: flex; align-items: center; justify-content: center; border: 2px solid var(--adm-card-bg); }
 
-        .notif-popup-card { position: absolute; top: 52px; right: 0; width: 320px; background: var(--adm-card-bg); border: 1px solid var(--adm-border); border-radius: var(--radius-lg); box-shadow: 0 8px 24px rgba(0,0,0,0.1); padding: 16px; z-index: 500; display: none; flex-direction: column; gap: 10px; }
+        .notif-popup-card { position: absolute; top: 52px; right: 0; width: 320px; background: var(--adm-card-bg); border: 1px solid var(--adm-border); border-radius: var(--radius-lg); box-shadow: 0 12px 32px rgba(0,0,0,0.14); padding: 16px; z-index: 500; display: none; flex-direction: column; gap: 10px; }
         .notif-popup-card.open { display: flex; }
-        .notif-item { padding: 8px 10px; background: var(--adm-bg); border-radius: var(--radius-md); font-size: 0.82rem; font-weight: 700; color: var(--adm-text); }
+        .notif-item { padding: 10px 12px; background: var(--adm-bg); border-radius: var(--radius-md); font-size: 0.82rem; font-weight: 700; color: var(--adm-text); display: flex; align-items: center; gap: 8px; }
 
         .adm-topbar-left { display: flex; align-items: center; gap: 12px; }
         .adm-date-select { padding: 8px 14px; background: var(--adm-bg); border: 1px solid var(--adm-border); border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 800; color: var(--adm-text); cursor: pointer; }
 
         .adm-content-container { padding: 24px 28px; display: flex; flex-direction: column; gap: 24px; }
         
-        .adm-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-        .adm-kpi-card { border-radius: var(--radius-lg); padding: 20px; color: white; box-shadow: var(--shadow-sm); display: flex; align-items: center; justify-content: space-between; transition: var(--transition); cursor: pointer; }
-        .kpi-grad-1 { background: linear-gradient(135deg, #052E16 0%, #15803D 100%); border-right: 4px solid #4ADE80; }
-        .kpi-grad-2 { background: linear-gradient(135deg, #1E1B4B 0%, #4338CA 100%); border-right: 4px solid #818CF8; }
-        .kpi-grad-3 { background: linear-gradient(135deg, #78350F 0%, #D97706 100%); border-right: 4px solid #FBBF24; }
-        .kpi-grad-4 { background: linear-gradient(135deg, #701A75 0%, #C026D3 100%); border-right: 4px solid #F0ABFC; }
+        /* 3D Gradient KPI Grid (5 Cards) */
+        .adm-kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; perspective: 1000px; }
+        .adm-kpi-card {
+            position: relative;
+            border-radius: 18px;
+            padding: 20px 18px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+            border-top: 1px solid rgba(255, 255, 255, 0.38);
+            border-left: 1px solid rgba(255, 255, 255, 0.22);
+        }
+        .adm-kpi-card::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -20%;
+            width: 140%;
+            height: 90%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
+            transform: rotate(-10deg);
+        }
+        .adm-kpi-card:hover {
+            transform: translateY(-7px) scale(1.02);
+        }
+        .kpi-3d-blue {
+            background: linear-gradient(145deg, #2563EB 0%, #1D4ED8 50%, #1E3A8A 100%);
+            box-shadow: 0 10px 0 #172554, 0 18px 28px rgba(29, 78, 216, 0.35);
+        }
+        .kpi-3d-purple {
+            background: linear-gradient(145deg, #9333EA 0%, #7E22CE 50%, #581C87 100%);
+            box-shadow: 0 10px 0 #3B0764, 0 18px 28px rgba(126, 34, 206, 0.35);
+        }
+        .kpi-3d-amber {
+            background: linear-gradient(145deg, #F59E0B 0%, #D97706 55%, #92400E 100%);
+            box-shadow: 0 10px 0 #78350F, 0 18px 28px rgba(217, 119, 6, 0.35);
+        }
+        .kpi-3d-emerald {
+            background: linear-gradient(145deg, #10B981 0%, #059669 55%, #065F46 100%);
+            box-shadow: 0 10px 0 #064E3B, 0 18px 28px rgba(5, 150, 105, 0.35);
+        }
+        .kpi-3d-rose {
+            background: linear-gradient(145deg, #F43F5E 0%, #E11D48 55%, #9F1239 100%);
+            box-shadow: 0 10px 0 #881337, 0 18px 28px rgba(225, 29, 72, 0.35);
+        }
 
-        .adm-kpi-val { font-size: 1.8rem; font-weight: 900; color: white; margin-top: 4px; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
-        .adm-kpi-title { font-size: 0.82rem; font-weight: 800; opacity: 0.9; }
-        .adm-kpi-trend { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 800; opacity: 0.95; margin-top: 8px; }
-        .adm-kpi-icon-box { width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+        .adm-kpi-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; position: relative; z-index: 2; }
+        .adm-kpi-title { font-size: 0.84rem; font-weight: 800; opacity: 0.95; }
+        .adm-kpi-val { font-size: 2rem; font-weight: 900; color: white; line-height: 1.1; text-shadow: 0 3px 8px rgba(0,0,0,0.3); position: relative; z-index: 2; }
+        .adm-kpi-trend { display: inline-flex; align-items: center; gap: 5px; font-size: 0.74rem; font-weight: 800; background: rgba(255,255,255,0.18); padding: 3px 9px; border-radius: 999px; width: fit-content; backdrop-filter: blur(4px); position: relative; z-index: 2; }
+        .adm-kpi-icon-box {
+            width: 46px; height: 46px; min-width: 46px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.32);
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.25), 0 6px 12px rgba(0,0,0,0.18);
+            display: flex; align-items: center; justify-content: center;
+            color: #FFFFFF;
+        }
+
+        /* Secondary Revenue Strip */
+        .adm-sub-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 8px; }
+        .adm-sub-card { background: var(--adm-card-bg); border: 1px solid var(--adm-border); border-radius: var(--radius-lg); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-sm); }
 
         /* Direct Action Box for New Orders */
         .new-orders-action-card {
@@ -371,7 +433,7 @@
         .admin-table th, .admin-table td { padding: 14px 18px; border-bottom: 1px solid var(--adm-border); }
         .admin-table th { background: var(--adm-bg); font-weight: 800; color: var(--adm-text); }
 
-        .btn-action-sm { padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.78rem; font-weight: 800; border:none; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-action-sm { padding: 6px 12px; border-radius: var(--radius-sm); font-size: 0.78rem; font-weight: 800; border:none; display: inline-flex; align-items: center; gap: 5px; }
         .btn-edit-sm { background: var(--brand-gold); color: var(--brand-dark); }
         .btn-delete-sm { background: var(--danger); color: white; }
         .btn-print-sm { background: #2980B9; color: white; }
@@ -379,7 +441,8 @@
         .toast { position: fixed; bottom: 24px; left: 24px; background: var(--brand-dark); color: white; padding: 12px 20px; border-radius: var(--radius-md); border-right: 4px solid var(--brand-gold); box-shadow: var(--shadow-md); z-index: 6000; transform: translateY(100px); opacity: 0; transition: var(--transition); font-size: 0.88rem; font-weight: 700; }
         .toast.show { transform: translateY(0); opacity: 1; }
 
-        @media (max-width: 1100px) { .adm-kpi-grid { grid-template-columns: repeat(2, 1fr); } .adm-charts-row, .adm-bottom-row-1 { grid-template-columns: 1fr; } }
+        @media (max-width: 1320px) { .adm-kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 1100px) { .adm-kpi-grid { grid-template-columns: repeat(2, 1fr); } .adm-charts-row, .adm-bottom-row-1, .adm-sub-metrics { grid-template-columns: 1fr; } }
         @media (max-width: 768px) {
             .admin-page.active { flex-direction: column; } .adm-sidebar { width: 100%; height: auto; min-width: 100%; } .adm-kpi-grid { grid-template-columns: 1fr; }
             .products-cards-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -679,8 +742,8 @@
                 <div class="form-group">
                     <label>صورة المنتج الرئيسية</label>
                     <div class="dual-input-switch">
-                        <button type="button" class="btn-switch-opt active" id="btn-sw-epimg-url" onclick="switchDualInput('epImg', 'url')">🔗 رابط URL</button>
-                        <button type="button" class="btn-switch-opt" id="btn-sw-epimg-file" onclick="switchDualInput('epImg', 'file')">📁 رفع صورة جديدة</button>
+                        <button type="button" class="btn-switch-opt active" id="btn-sw-epimg-url" onclick="switchDualInput('epImg', 'url')">رابط URL</button>
+                        <button type="button" class="btn-switch-opt" id="btn-sw-epimg-file" onclick="switchDualInput('epImg', 'file')">رفع صورة جديدة</button>
                     </div>
                     <input type="url" id="epImgUrl" placeholder="https://..." class="dual-field-epImg">
                     <input type="file" id="epImgFile" accept="image/*" class="dual-field-epImg" style="display:none;">
@@ -690,14 +753,28 @@
         </div>
     </div>
 
+    <!-- Admin Login Modal (Firebase Auth) -->
     <div class="modal-overlay" id="adminLoginModal">
-        <div class="modal-dialog" style="max-width:420px; text-align:center;">
-            <h3>تسجيل دخول لوحة الأدمن</h3>
-            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:16px;">منطقة محمية خاصة بإدارة النظام</p>
+        <div class="modal-dialog" style="max-width:440px; text-align:center;">
+            <div style="width:58px; height:58px; margin:0 auto 14px auto; border-radius:16px; background:linear-gradient(145deg,#143622,#0A1C12); color:var(--brand-gold); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(10,28,18,0.22);">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h3>تسجيل دخول لوحة الإدارة</h3>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:18px;">دخول آمن عبر حسابك المربوط بـ Firebase Authentication</p>
             <form onsubmit="verifyAdminPass(event)">
-                <div class="form-group"><input type="password" id="adminPassInput" placeholder="••••••••" style="text-align:center; font-size:1.2rem;"></div>
-                <div id="adminLoginErr" style="color:var(--danger); font-size:0.85rem; display:none; margin-bottom:10px;">كلمة المرور غير صحيحة!</div>
-                <button type="submit" class="btn-submit-action">دخول اللوحة</button>
+                <div class="form-group" style="text-align:right;">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="adminEmailInput" placeholder="admin@example.com" required autocomplete="username">
+                </div>
+                <div class="form-group" style="text-align:right;">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="adminPassInput" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <div id="adminLoginErr" style="color:var(--danger); font-size:0.84rem; font-weight:700; display:none; margin-bottom:12px;"></div>
+                <button type="submit" class="btn-submit-action" id="btnAdminLoginSubmit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                    <span>دخول اللوحة</span>
+                </button>
             </form>
         </div>
     </div>
@@ -748,24 +825,63 @@
                     <div class="adm-brand-text"><h2>العطارة التركمانية</h2><span>B2B DASHBOARD</span></div>
                 </div>
                 <div class="adm-nav-list">
-                    <div class="adm-nav-item active" onclick="switchAdminTab('dashboard')"><div class="adm-nav-link-inner"><span class="adm-nav-icon">🏠</span> <span>الرئيسية</span></div></div>
+                    <div class="adm-nav-item active" onclick="switchAdminTab('dashboard')">
+                        <div class="adm-nav-link-inner">
+                            <span class="adm-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span>
+                            <span>الرئيسية</span>
+                        </div>
+                    </div>
                     
-                    <div class="adm-nav-item" onclick="toggleSubmenu('products')"><div class="adm-nav-link-inner"><span class="adm-nav-icon">📦</span> <span>المنتجات</span></div><span style="font-size:0.75rem;">▾</span></div>
+                    <div class="adm-nav-item" onclick="toggleSubmenu('products')">
+                        <div class="adm-nav-link-inner">
+                            <span class="adm-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg></span>
+                            <span>المنتجات</span>
+                        </div>
+                        <span style="font-size:0.75rem;">▾</span>
+                    </div>
                     <div class="adm-submenu" id="submenu-products">
                         <div class="adm-sub-item" onclick="switchAdminTab('products-add')">• إضافة منتج</div>
                         <div class="adm-sub-item" onclick="switchAdminTab('products-edit')">• تعديل المنتجات</div>
                         <div class="adm-sub-item" onclick="switchAdminTab('categories')">• التصنيفات</div>
                     </div>
 
-                    <div class="adm-nav-item" onclick="switchAdminTab('orders')"><div class="adm-nav-link-inner"><span class="adm-nav-icon">🛒</span> <span>الطلبيات</span></div></div>
-                    <div class="adm-nav-item" onclick="switchAdminTab('banner')"><div class="adm-nav-link-inner"><span class="adm-nav-icon">🖼️</span> <span>البنرات والشعار</span></div></div>
-                    <div class="adm-nav-item" onclick="switchAdminTab('ads')"><div class="adm-nav-link-inner"><span class="adm-nav-icon">📢</span> <span>الإعلانات والبيكسل</span></div></div>
-                    <div class="adm-nav-item" onclick="switchAdminTab('pages')"><div class="adm-nav-link-inner"><span class="adm-nav-icon">📄</span> <span>الصفحات</span></div></div>
-                    <div class="adm-nav-item" onclick="switchAdminTab('socials')"><div class="adm-nav-link-inner"><span class="adm-nav-icon">🔗</span> <span>روابط التواصل</span></div></div>
+                    <div class="adm-nav-item" onclick="switchAdminTab('orders')">
+                        <div class="adm-nav-link-inner">
+                            <span class="adm-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></span>
+                            <span>الطلبيات</span>
+                        </div>
+                    </div>
+                    <div class="adm-nav-item" onclick="switchAdminTab('banner')">
+                        <div class="adm-nav-link-inner">
+                            <span class="adm-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></span>
+                            <span>البنرات والشعار</span>
+                        </div>
+                    </div>
+                    <div class="adm-nav-item" onclick="switchAdminTab('ads')">
+                        <div class="adm-nav-link-inner">
+                            <span class="adm-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></span>
+                            <span>الإعلانات والبيكسل</span>
+                        </div>
+                    </div>
+                    <div class="adm-nav-item" onclick="switchAdminTab('pages')">
+                        <div class="adm-nav-link-inner">
+                            <span class="adm-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>
+                            <span>الصفحات</span>
+                        </div>
+                    </div>
+                    <div class="adm-nav-item" onclick="switchAdminTab('socials')">
+                        <div class="adm-nav-link-inner">
+                            <span class="adm-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
+                            <span>روابط التواصل</span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="adm-sidebar-bottom">
-                <button class="adm-btn-logout" onclick="exitAdmin()"><span>↪</span> <span>تسجيل الخروج</span></button>
+                <button class="adm-btn-logout" onclick="exitAdmin()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    <span>تسجيل الخروج</span>
+                </button>
             </div>
         </aside>
 
@@ -774,27 +890,34 @@
                 <div class="adm-topbar-right">
                     <div class="adm-profile-pill">
                         <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7ly4QNS0m2QtMVp6N3x1IujZV5Yf9n0ZmncsmG5PFwTmATXd3Mf3y4xASLsBMLJ1ovS5PtcUN8nwgtfkz6oYkjV1vnQM88PqCk3tO172HeojdNZoZxRM2l-U4kAnuTxwo7qi71eyWJz9VkVHQpvfP1QL-QalKyTyHwFZ2NWLrrfhv-cR9m1eVTGi0q-E/s320/1000033216.png" class="adm-avatar" alt="المدير">
-                        <div class="adm-user-info"><div class="adm-user-name">المدير العام ▾</div></div>
+                        <div class="adm-user-info"><div class="adm-user-name" id="admUserEmailLabel">المدير العام</div></div>
                     </div>
 
                     <div style="position:relative;">
                         <div class="adm-icon-btn" onclick="toggleNotifPopup()" title="تنبيهات النظام">
-                            🔔<span class="adm-icon-badge" id="notifBadgeCnt">0</span>
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            <span class="adm-icon-badge" id="notifBadgeCnt">0</span>
                         </div>
                         <div class="notif-popup-card" id="notifPopupCard">
-                            <div style="font-weight:800; border-bottom:1px solid var(--adm-border); padding-bottom:6px;">📊 تحليلات ومؤشرات حية</div>
-                            <div class="notif-item" id="notifNewOrdersCount" onclick="switchAdminTab('orders'); toggleNotifPopup();" style="cursor:pointer; background:var(--brand-gold-light);">🔔 طلبيات جديدة قيد الانتظار: 0</div>
-                            <div class="notif-item" id="notifTopProduct">🔥 الأكثر طلباً: -</div>
-                            <div class="notif-item" id="notifLeastOrdered">⚡ الأقل طلباً: -</div>
+                            <div style="font-weight:800; border-bottom:1px solid var(--adm-border); padding-bottom:6px; display:flex; align-items:center; gap:6px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                                <span>تحليلات ومؤشرات حية</span>
+                            </div>
+                            <div class="notif-item" id="notifNewOrdersCount" onclick="switchAdminTab('orders'); toggleNotifPopup();" style="cursor:pointer; background:var(--brand-gold-light); color:#5C4600;">طلبيات جديدة قيد الانتظار: 0</div>
+                            <div class="notif-item" id="notifTopProduct">الأكثر طلباً: -</div>
+                            <div class="notif-item" id="notifLeastOrdered">الأقل طلباً: -</div>
                         </div>
                     </div>
 
                     <div class="adm-icon-btn" onclick="toggleAdminDarkMode()" id="btnDarkModeToggle" title="الوضع الليلي">
-                        🌙
+                        <svg id="darkModeIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                     </div>
                 </div>
                 <div class="adm-topbar-left">
-                    <button onclick="switchAdminTab('orders')" class="btn-action-sm btn-print-sm" style="padding:7px 14px;">🛍️ فتح جدول الطلبيات</button>
+                    <button onclick="switchAdminTab('orders')" class="btn-action-sm btn-print-sm" style="padding:8px 16px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span>فتح جدول الطلبيات</span>
+                    </button>
                 </div>
             </header>
 
@@ -802,56 +925,121 @@
                 <!-- Dashboard Overview Pane -->
                 <div id="admTab-dashboard" class="adm-tab-pane">
                     <div class="adm-page-heading" style="margin-bottom:20px;">
-                        <div class="adm-page-title"><h2>لوحة التحكم والمؤشرات الحية 🏠</h2><p>مرحباً بك، تتابع الآن البيانات الحقيقية لقاعدة البيانات</p></div>
+                        <div class="adm-page-title">
+                            <h2 style="display:flex; align-items:center; gap:10px;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                <span>لوحة التحكم والمؤشرات الحية</span>
+                            </h2>
+                            <p style="color:var(--adm-subtext); font-size:0.88rem; font-weight:700;">بيانات حقيقية ومباشرة من قاعدة بيانات Firebase Firestore</p>
+                        </div>
                     </div>
 
                     <!-- Direct Box for New Orders Alert -->
                     <div class="new-orders-action-card" onclick="switchAdminTab('orders')" title="اضغط للانتقال المباشر لجدول الطلبيات">
                         <div style="display:flex; align-items:center; gap:16px;">
-                            <div style="font-size:2rem;">⚡</div>
+                            <div style="width:46px; height:46px; border-radius:14px; background:var(--brand-gold); color:var(--brand-dark); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                            </div>
                             <div>
-                                <h3 style="font-size:1.1rem; color:var(--brand-dark); font-weight:900;">الطلبيات الجديدة الواردة (<span id="boxNewOrdersCount">0</span> طلبية جديدة)</h3>
-                                <p style="font-size:0.85rem; color:#6B5300; font-weight:700;">هناك طلبيات مسجلة جديدة بانتظار المعالجة والاتصال بالعملاء. اضغط هنا للانتقال المباشر وقبول الطلبات.</p>
+                                <h3 style="font-size:1.05rem; color:var(--brand-dark); font-weight:900;">الطلبيات الجديدة الواردة (<span id="boxNewOrdersCount">0</span> طلبية جديدة)</h3>
+                                <p style="font-size:0.84rem; color:#6B5300; font-weight:700;">هناك طلبيات مسجلة جديدة بانتظار المعالجة والاتصال بالعملاء. اضغط هنا للانتقال المباشر.</p>
                             </div>
                         </div>
-                        <button class="btn-action-sm btn-edit-sm" style="font-size:0.9rem; padding:8px 16px;">عرض ومعالجة الطلبات ←</button>
+                        <button class="btn-action-sm btn-edit-sm" style="font-size:0.86rem; padding:9px 16px;">عرض ومعالجة الطلبات ←</button>
                     </div>
 
-                    <div class="adm-kpi-grid" style="margin-top:20px;">
-                        <div class="adm-kpi-card kpi-grad-1">
-                            <div>
-                                <div class="adm-kpi-title">إجمالي الزيارات الحقيقية</div>
-                                <div class="adm-kpi-val" id="kpiVisits">0</div>
-                                <div class="adm-kpi-trend">📈 <span>مباشر من السيرفر</span></div>
+                    <!-- 3D Gradient KPI Cards -->
+                    <div class="adm-kpi-grid" style="margin-top:22px;">
+                        <div class="adm-kpi-card kpi-3d-blue">
+                            <div class="adm-kpi-top-row">
+                                <div class="adm-kpi-title">الزيارات اليومية</div>
+                                <div class="adm-kpi-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                                </div>
                             </div>
-                            <div class="adm-kpi-icon-box">📈</div>
+                            <div class="adm-kpi-val" id="kpiDailyVisits">0</div>
+                            <div class="adm-kpi-trend">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+                                <span>اليوم مباشرة</span>
+                            </div>
                         </div>
 
-                        <div class="adm-kpi-card kpi-grad-2" onclick="switchAdminTab('products-edit')">
-                            <div>
-                                <div class="adm-kpi-title">المنتجات المسجلة</div>
-                                <div class="adm-kpi-val" id="kpiProducts">0</div>
-                                <div class="adm-kpi-trend">📦 <span>محدث في Firebase</span></div>
+                        <div class="adm-kpi-card kpi-3d-purple">
+                            <div class="adm-kpi-top-row">
+                                <div class="adm-kpi-title">الزيارات الشهرية</div>
+                                <div class="adm-kpi-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                                </div>
                             </div>
-                            <div class="adm-kpi-icon-box">📦</div>
+                            <div class="adm-kpi-val" id="kpiMonthlyVisits">0</div>
+                            <div class="adm-kpi-trend">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+                                <span>هذا الشهر</span>
+                            </div>
                         </div>
 
-                        <div class="adm-kpi-card kpi-grad-3" onclick="switchAdminTab('orders')">
-                            <div>
-                                <div class="adm-kpi-title">إجمالي الطلبيات المسجلة</div>
-                                <div class="adm-kpi-val" id="kpiOrders">0</div>
-                                <div class="adm-kpi-trend">🛍️ <span>طلبيات حقيقية</span></div>
+                        <div class="adm-kpi-card kpi-3d-amber" onclick="switchAdminTab('orders')">
+                            <div class="adm-kpi-top-row">
+                                <div class="adm-kpi-title">طلبات جديدة</div>
+                                <div class="adm-kpi-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                </div>
                             </div>
-                            <div class="adm-kpi-icon-box">🛍️</div>
+                            <div class="adm-kpi-val" id="kpiNewOrders">0</div>
+                            <div class="adm-kpi-trend">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                                <span>قيد الانتظار</span>
+                            </div>
                         </div>
 
-                        <div class="adm-kpi-card kpi-grad-4">
-                            <div>
-                                <div class="adm-kpi-title">إجمالي المبيعات الفعلية</div>
-                                <div class="adm-kpi-val" id="kpiRevenue">0 د.ج</div>
-                                <div class="adm-kpi-trend">💰 <span>مجموع مبالغ الطلبات</span></div>
+                        <div class="adm-kpi-card kpi-3d-emerald" onclick="switchAdminTab('orders')">
+                            <div class="adm-kpi-top-row">
+                                <div class="adm-kpi-title">طلبات مؤكدة</div>
+                                <div class="adm-kpi-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                                </div>
                             </div>
-                            <div class="adm-kpi-icon-box">💰</div>
+                            <div class="adm-kpi-val" id="kpiConfirmedOrders">0</div>
+                            <div class="adm-kpi-trend">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>معتمدة ومكتملة</span>
+                            </div>
+                        </div>
+
+                        <div class="adm-kpi-card kpi-3d-rose" onclick="switchAdminTab('orders')">
+                            <div class="adm-kpi-top-row">
+                                <div class="adm-kpi-title">طلبات ملغية</div>
+                                <div class="adm-kpi-icon-box">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                                </div>
+                            </div>
+                            <div class="adm-kpi-val" id="kpiCancelledOrders">0</div>
+                            <div class="adm-kpi-trend">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                <span>مستبعدة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Secondary Summary Row -->
+                    <div class="adm-sub-metrics">
+                        <div class="adm-sub-card">
+                            <div>
+                                <div style="font-size:0.82rem; color:var(--adm-subtext); font-weight:800;">إجمالي المبيعات الفعلية</div>
+                                <div id="kpiRevenue" style="font-size:1.5rem; font-weight:900; color:var(--brand-green);">0 د.ج</div>
+                            </div>
+                            <div style="width:42px; height:42px; border-radius:12px; background:rgba(33,138,96,0.12); color:var(--success); display:flex; align-items:center; justify-content:center;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                        </div>
+                        <div class="adm-sub-card" style="cursor:pointer;" onclick="switchAdminTab('products-edit')">
+                            <div>
+                                <div style="font-size:0.82rem; color:var(--adm-subtext); font-weight:800;">إجمالي المنتجات المسجلة / إجمالي الزيارات (<span id="kpiVisits">0</span>)</div>
+                                <div id="kpiProducts" style="font-size:1.5rem; font-weight:900; color:var(--adm-text);">0</div>
+                            </div>
+                            <div style="width:42px; height:42px; border-radius:12px; background:rgba(200,161,53,0.15); color:var(--brand-gold-dark); display:flex; align-items:center; justify-content:center;">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                            </div>
                         </div>
                     </div>
 
@@ -866,8 +1054,8 @@
                             <div class="donut-legend-grid">
                                 <div class="legend-item"><div class="legend-dot" style="background:#F1C40F;"></div><span>جديدة: <b id="legNewCnt">0</b></span></div>
                                 <div class="legend-item"><div class="legend-dot" style="background:#3498DB;"></div><span>قيد المعالجة: <b id="legProcCnt">0</b></span></div>
-                                <div class="legend-item"><div class="legend-dot" style="background:#2ECC71;"></div><span>مكتملة: <b id="legDoneCnt">0</b></span></div>
-                                <div class="legend-item"><div class="legend-dot" style="background:#E74C3C;"></div><span>ملغاة: <b id="legCancCnt">0</b></span></div>
+                                <div class="legend-item"><div class="legend-dot" style="background:#2ECC71;"></div><span>مؤكدة / مكتملة: <b id="legDoneCnt">0</b></span></div>
+                                <div class="legend-item"><div class="legend-dot" style="background:#E74C3C;"></div><span>ملغية: <b id="legCancCnt">0</b></span></div>
                             </div>
                         </div>
 
@@ -929,8 +1117,8 @@
                             <div class="form-group">
                                 <label>صورة المنتج الرئيسية</label>
                                 <div class="dual-input-switch">
-                                    <button type="button" class="btn-switch-opt active" id="btn-sw-npimg-url" onclick="switchDualInput('npImg', 'url')">🔗 رابط URL</button>
-                                    <button type="button" class="btn-switch-opt" id="btn-sw-npimg-file" onclick="switchDualInput('npImg', 'file')">📁 رفع من الجهاز</button>
+                                    <button type="button" class="btn-switch-opt active" id="btn-sw-npimg-url" onclick="switchDualInput('npImg', 'url')">رابط URL</button>
+                                    <button type="button" class="btn-switch-opt" id="btn-sw-npimg-file" onclick="switchDualInput('npImg', 'file')">رفع من الجهاز</button>
                                 </div>
                                 <input type="url" id="npImgUrl" placeholder="https://..." class="dual-field-npImg">
                                 <input type="file" id="npImgFile" accept="image/*" class="dual-field-npImg" style="display:none;">
@@ -938,8 +1126,8 @@
                             <div class="form-group">
                                 <label>البطاقة الفنية للمنتج (PDF / صورة)</label>
                                 <div class="dual-input-switch">
-                                    <button type="button" class="btn-switch-opt active" id="btn-sw-nptech-url" onclick="switchDualInput('npTech', 'url')">🔗 رابط URL</button>
-                                    <button type="button" class="btn-switch-opt" id="btn-sw-nptech-file" onclick="switchDualInput('npTech', 'file')">📁 رفع من الجهاز</button>
+                                    <button type="button" class="btn-switch-opt active" id="btn-sw-nptech-url" onclick="switchDualInput('npTech', 'url')">رابط URL</button>
+                                    <button type="button" class="btn-switch-opt" id="btn-sw-nptech-file" onclick="switchDualInput('npTech', 'file')">رفع من الجهاز</button>
                                 </div>
                                 <input type="url" id="npTechUrl" placeholder="https://..." class="dual-field-npTech">
                                 <input type="file" id="npTechFile" accept=".pdf,image/*" class="dual-field-npTech" style="display:none;">
@@ -947,8 +1135,8 @@
                             <div class="form-group">
                                 <label>شهادة التحاليل المخبرية (PDF / صورة)</label>
                                 <div class="dual-input-switch">
-                                    <button type="button" class="btn-switch-opt active" id="btn-sw-nplab-url" onclick="switchDualInput('npLab', 'url')">🔗 رابط URL</button>
-                                    <button type="button" class="btn-switch-opt" id="btn-sw-nplab-file" onclick="switchDualInput('npLab', 'file')">📁 رفع من الجهاز</button>
+                                    <button type="button" class="btn-switch-opt active" id="btn-sw-nplab-url" onclick="switchDualInput('npLab', 'url')">رابط URL</button>
+                                    <button type="button" class="btn-switch-opt" id="btn-sw-nplab-file" onclick="switchDualInput('npLab', 'file')">رفع من الجهاز</button>
                                 </div>
                                 <input type="url" id="npLabUrl" placeholder="https://..." class="dual-field-npLab">
                                 <input type="file" id="npLabFile" accept=".pdf,image/*" class="dual-field-npLab" style="display:none;">
@@ -963,7 +1151,7 @@
                     <div class="adm-card-box">
                         <div class="adm-card-head">
                             <h3>تعديل وإدارة كافّة المنتجات</h3>
-                            <button class="btn-action-sm btn-edit-sm" onclick="switchAdminTab('products-add')">➕ إضافة منتج جديد</button>
+                            <button class="btn-action-sm btn-edit-sm" onclick="switchAdminTab('products-add')">+ إضافة منتج جديد</button>
                         </div>
                         <div class="admin-table-wrap">
                             <table class="admin-table">
@@ -983,8 +1171,8 @@
                             <div class="form-group">
                                 <label>صورة التصنيف</label>
                                 <div class="dual-input-switch">
-                                    <button type="button" class="btn-switch-opt active" id="btn-sw-ncimg-url" onclick="switchDualInput('ncImg', 'url')">🔗 رابط URL</button>
-                                    <button type="button" class="btn-switch-opt" id="btn-sw-ncimg-file" onclick="switchDualInput('ncImg', 'file')">📁 رفع من الجهاز</button>
+                                    <button type="button" class="btn-switch-opt active" id="btn-sw-ncimg-url" onclick="switchDualInput('ncImg', 'url')">رابط URL</button>
+                                    <button type="button" class="btn-switch-opt" id="btn-sw-ncimg-file" onclick="switchDualInput('ncImg', 'file')">رفع من الجهاز</button>
                                 </div>
                                 <input type="url" id="ncImgUrl" placeholder="https://..." class="dual-field-ncImg">
                                 <input type="file" id="ncImgFile" accept="image/*" class="dual-field-ncImg" style="display:none;">
@@ -1007,8 +1195,8 @@
                             <div class="form-group">
                                 <label>الشعار (Logo)</label>
                                 <div class="dual-input-switch">
-                                    <button type="button" class="btn-switch-opt active" id="btn-sw-eblogo-url" onclick="switchDualInput('ebLogo', 'url')">🔗 رابط URL</button>
-                                    <button type="button" class="btn-switch-opt" id="btn-sw-eblogo-file" onclick="switchDualInput('ebLogo', 'file')">📁 رفع من الجهاز</button>
+                                    <button type="button" class="btn-switch-opt active" id="btn-sw-eblogo-url" onclick="switchDualInput('ebLogo', 'url')">رابط URL</button>
+                                    <button type="button" class="btn-switch-opt" id="btn-sw-eblogo-file" onclick="switchDualInput('ebLogo', 'file')">رفع من الجهاز</button>
                                 </div>
                                 <input type="url" id="ebLogoUrl" placeholder="https://..." class="dual-field-ebLogo">
                                 <input type="file" id="ebLogoFile" accept="image/*" class="dual-field-ebLogo" style="display:none;">
@@ -1016,8 +1204,8 @@
                             <div class="form-group">
                                 <label>صورة البانر الرئيسي</label>
                                 <div class="dual-input-switch">
-                                    <button type="button" class="btn-switch-opt active" id="btn-sw-ebban-url" onclick="switchDualInput('ebBan', 'url')">🔗 رابط URL</button>
-                                    <button type="button" class="btn-switch-opt" id="btn-sw-ebban-file" onclick="switchDualInput('ebBan', 'file')">📁 رفع من الجهاز</button>
+                                    <button type="button" class="btn-switch-opt active" id="btn-sw-ebban-url" onclick="switchDualInput('ebBan', 'url')">رابط URL</button>
+                                    <button type="button" class="btn-switch-opt" id="btn-sw-ebban-file" onclick="switchDualInput('ebBan', 'file')">رفع من الجهاز</button>
                                 </div>
                                 <input type="url" id="ebImgUrl" placeholder="https://..." class="dual-field-ebBan">
                                 <input type="file" id="ebImgFile" accept="image/*" class="dual-field-ebBan" style="display:none;">
@@ -1094,11 +1282,51 @@
         };
 
         let db = null;
+        let auth = null;
+        let currentAdminUser = null;
+        let authStateResolved = false;
+
+        function getTodayKey() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function getMonthKey() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            return `${y}-${m}`;
+        }
 
         function initFirebaseSystem() {
             try {
                 if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
                 db = firebase.firestore();
+                auth = firebase.auth();
+
+                // Persist login session across page refreshes
+                auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(e => console.warn("Persistence:", e));
+
+                auth.onAuthStateChanged(user => {
+                    currentAdminUser = user;
+                    authStateResolved = true;
+                    const emailLabel = document.getElementById("admUserEmailLabel");
+                    if (emailLabel) {
+                        emailLabel.innerText = user ? (user.email || "المدير العام") : "المدير العام";
+                    }
+
+                    if (window.location.hash === "#admin1") {
+                        if (user) {
+                            openAdminDashboardUI();
+                        } else {
+                            openModal("adminLoginModal");
+                        }
+                    }
+                });
+
                 setupFirestoreRealtimeListeners();
             } catch(e) { console.error("Firebase init error:", e); }
         }
@@ -1134,6 +1362,8 @@
         let wishlist = JSON.parse(localStorage.getItem('f_wishlist')) || [];
         let orders = [];
         let totalRealVisits = 0;
+        let dailyRealVisits = 0;
+        let monthlyRealVisits = 0;
 
         let bannerConfig = {
             logo: NEW_LOGO_URL,
@@ -1214,13 +1444,19 @@
         function trackRealVisitorHit() {
             if (!db) return;
             const docRef = db.collection("analytics").doc("visits");
+            const todayKey = getTodayKey();
+            const monthKey = getMonthKey();
 
             if (!sessionStorage.getItem('v_hit_logged')) {
                 sessionStorage.setItem('v_hit_logged', 'true');
                 db.runTransaction(t => {
                     return t.get(docRef).then(doc => {
-                        let data = doc.exists ? doc.data() : { total: 0 };
+                        let data = doc.exists ? doc.data() : { total: 0, daily: {}, monthly: {} };
                         data.total = (data.total || 0) + 1;
+                        data.daily = data.daily || {};
+                        data.monthly = data.monthly || {};
+                        data.daily[todayKey] = (data.daily[todayKey] || 0) + 1;
+                        data.monthly[monthKey] = (data.monthly[monthKey] || 0) + 1;
                         t.set(docRef, data, { merge: true });
                     });
                 }).catch(e => console.log("Analytics hit:", e));
@@ -1228,7 +1464,10 @@
 
             docRef.onSnapshot(doc => {
                 if (doc.exists) {
-                    totalRealVisits = doc.data().total || 0;
+                    const data = doc.data();
+                    totalRealVisits = data.total || 0;
+                    dailyRealVisits = (data.daily && data.daily[todayKey]) ? data.daily[todayKey] : 0;
+                    monthlyRealVisits = (data.monthly && data.monthly[monthKey]) ? data.monthly[monthKey] : 0;
                     if (isAdminActive()) renderAdminRealStatsAndCharts();
                 }
             });
@@ -1237,7 +1476,12 @@
         function toggleAdminDarkMode() {
             const adminEl = document.getElementById("adminPage");
             adminEl.classList.toggle("dark-theme");
-            document.getElementById("btnDarkModeToggle").innerText = adminEl.classList.contains("dark-theme") ? "☀️" : "🌙";
+            const svg = document.getElementById("darkModeIconSvg");
+            if (svg) {
+                svg.innerHTML = adminEl.classList.contains("dark-theme")
+                    ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+                    : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+            }
         }
 
         function toggleNotifPopup() {
@@ -1247,12 +1491,12 @@
         function updateInsightsNotifications() {
             const newOrdersCount = orders.filter(o => o.status === 'طلب جديد').length;
             document.getElementById("boxNewOrdersCount").innerText = newOrdersCount;
-            document.getElementById("notifNewOrdersCount").innerText = `🔔 طلبيات جديدة قيد الانتظار: ${newOrdersCount}`;
+            document.getElementById("notifNewOrdersCount").innerText = `طلبيات جديدة قيد الانتظار: ${newOrdersCount}`;
             document.getElementById("notifBadgeCnt").innerText = newOrdersCount;
 
             if (products.length > 0) {
-                document.getElementById("notifTopProduct").innerText = `🔥 الأكثر طلباً: ${products[0].name}`;
-                document.getElementById("notifLeastOrdered").innerText = `⚡ الأقل طلباً: ${products[products.length - 1].name}`;
+                document.getElementById("notifTopProduct").innerText = `الأكثر طلباً: ${products[0].name}`;
+                document.getElementById("notifLeastOrdered").innerText = `الأقل طلباً: ${products[products.length - 1].name}`;
             }
         }
 
@@ -1638,29 +1882,75 @@
             }
         }
 
-        function triggerAdminPanel() { 
-            document.getElementById("adminLoginErr").style.display = "none"; 
-            document.getElementById("adminPassInput").value = ""; 
-            openModal("adminLoginModal"); 
+        function openAdminDashboardUI() {
+            closeModal("adminLoginModal");
+            document.getElementById("mainHomeView").style.display = "none";
+            document.getElementById("productDetailPage").style.display = "none";
+            document.getElementById("adminPage").classList.add("active");
+            renderAdminRealStatsAndCharts(); 
+            renderAdminOrders(); 
+            renderAdminRecentOrdersTable(); 
+            renderAdminManageProductsTable(); 
+            renderAdminManageCategoriesList();
+            populateCategoryDropdowns();
+        }
+
+        function triggerAdminPanel() {
+            if (!authStateResolved) return;
+            if (auth && (auth.currentUser || currentAdminUser)) {
+                openAdminDashboardUI();
+                return;
+            }
+            const errEl = document.getElementById("adminLoginErr");
+            errEl.style.display = "none";
+            errEl.innerText = "";
+            document.getElementById("adminPassInput").value = "";
+            openModal("adminLoginModal");
         }
 
         function verifyAdminPass(e) {
             e.preventDefault();
-            if (document.getElementById("adminPassInput").value === "abobob123@") {
-                closeModal("adminLoginModal");
-                document.getElementById("mainHomeView").style.display = "none";
-                document.getElementById("productDetailPage").style.display = "none";
-                document.getElementById("adminPage").classList.add("active");
-                renderAdminRealStatsAndCharts(); 
-                renderAdminOrders(); 
-                renderAdminRecentOrdersTable(); 
-                renderAdminManageProductsTable(); 
-                renderAdminManageCategoriesList();
-                populateCategoryDropdowns();
-            } else { document.getElementById("adminLoginErr").style.display = "block"; }
+            if (!auth) return;
+            const email = document.getElementById("adminEmailInput").value.trim();
+            const password = document.getElementById("adminPassInput").value;
+            const errEl = document.getElementById("adminLoginErr");
+            const btn = document.getElementById("btnAdminLoginSubmit");
+
+            errEl.style.display = "none";
+            btn.disabled = true;
+
+            auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
+                .then(() => auth.signInWithEmailAndPassword(email, password))
+                .then(userCredential => {
+                    currentAdminUser = userCredential.user;
+                    const emailLabel = document.getElementById("admUserEmailLabel");
+                    if (emailLabel) emailLabel.innerText = currentAdminUser.email || "المدير العام";
+                    openAdminDashboardUI();
+                    showToast("تم تسجيل الدخول بنجاح!");
+                })
+                .catch(error => {
+                    let msg = "بيانات الدخول غير صحيحة. يرجى التحقق من البريد وكلمة المرور.";
+                    if (error.code === "auth/too-many-requests") msg = "تم تجاوز عدد المحاولات المسموح بها، يرجى المحاولة لاحقاً.";
+                    else if (error.code === "auth/network-request-failed") msg = "تعذر الاتصال بالخادم، تحقق من اتصال الإنترنت.";
+                    errEl.innerText = msg;
+                    errEl.style.display = "block";
+                })
+                .finally(() => { btn.disabled = false; });
         }
 
-        function exitAdmin() { document.getElementById("adminPage").classList.remove("active"); window.location.hash = ""; }
+        function exitAdmin() {
+            if (auth) {
+                auth.signOut().finally(() => {
+                    currentAdminUser = null;
+                    document.getElementById("adminPage").classList.remove("active");
+                    window.location.hash = "";
+                    showToast("تم تسجيل الخروج بنجاح");
+                });
+            } else {
+                document.getElementById("adminPage").classList.remove("active");
+                window.location.hash = "";
+            }
+        }
 
         function switchAdminTab(tab) {
             document.querySelectorAll(".adm-tab-pane").forEach(el => el.style.display = "none");
@@ -1723,7 +2013,7 @@
                     </table>
                     <div class="total-row">المبلغ الإجمالي: ${Number(ord.total).toLocaleString()} د.ج</div>
                     <div style="text-align:center; margin-top:30px;">
-                        <button onclick="window.print()" style="padding:10px 25px; background:#143622; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">🖨️ طباعة الآن</button>
+                        <button onclick="window.print()" style="padding:10px 25px; background:#143622; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">طباعة الآن</button>
                     </div>
                 </body>
                 </html>
@@ -1732,19 +2022,23 @@
         }
 
         function renderAdminRealStatsAndCharts() {
+            const newCount = orders.filter(o => o.status === 'طلب جديد').length;
+            const procCount = orders.filter(o => o.status === 'قيد المعالجة').length;
+            const doneCount = orders.filter(o => o.status === 'مكتملة' || o.status === 'مؤكدة').length;
+            const cancCount = orders.filter(o => o.status === 'ملغية').length;
+
+            document.getElementById("kpiDailyVisits").innerText = Number(dailyRealVisits).toLocaleString();
+            document.getElementById("kpiMonthlyVisits").innerText = Number(monthlyRealVisits).toLocaleString();
+            document.getElementById("kpiNewOrders").innerText = newCount.toLocaleString();
+            document.getElementById("kpiConfirmedOrders").innerText = doneCount.toLocaleString();
+            document.getElementById("kpiCancelledOrders").innerText = cancCount.toLocaleString();
+
             document.getElementById("kpiVisits").innerText = Number(totalRealVisits).toLocaleString();
             document.getElementById("kpiProducts").innerText = products.length;
-            document.getElementById("kpiOrders").innerText = orders.length;
             document.getElementById("admOrdersTotalCount").innerText = orders.length;
 
             const totalRev = orders.filter(o => o.status !== 'ملغية').reduce((sum, o) => sum + (Number(o.total) || 0), 0);
             document.getElementById("kpiRevenue").innerText = totalRev.toLocaleString() + " د.ج";
-
-            // Status Calculations for Chart
-            const newCount = orders.filter(o => o.status === 'طلب جديد').length;
-            const procCount = orders.filter(o => o.status === 'قيد المعالجة').length;
-            const doneCount = orders.filter(o => o.status === 'مكتملة').length;
-            const cancCount = orders.filter(o => o.status === 'ملغية').length;
 
             document.getElementById("legNewCnt").innerText = newCount;
             document.getElementById("legProcCnt").innerText = procCount;
@@ -1756,7 +2050,6 @@
             const pNew = (newCount / totalO) * 100;
             const pProc = (procCount / totalO) * 100;
             const pDone = (doneCount / totalO) * 100;
-            const pCanc = (cancCount / totalO) * 100;
 
             const conicEl = document.getElementById("donutConicEl");
             if (conicEl) {
@@ -1801,9 +2094,9 @@
                     <td>${ord.name}</td>
                     <td>${ord.wilaya}</td>
                     <td><strong style="color:var(--brand-green);">${Number(ord.total).toLocaleString()} د.ج</strong></td>
-                    <td><span class="status-badge ${ord.status === 'طلب جديد' ? 'st-new' : ord.status === 'قيد المعالجة' ? 'st-proc' : ord.status === 'مكتملة' ? 'st-done' : 'st-canc'}">${ord.status}</span></td>
+                    <td><span class="status-badge ${ord.status === 'طلب جديد' ? 'st-new' : ord.status === 'قيد المعالجة' ? 'st-proc' : (ord.status === 'مكتملة' || ord.status === 'مؤكدة') ? 'st-done' : 'st-canc'}">${ord.status}</span></td>
                     <td><small>${ord.date}</small></td>
-                    <td><button class="btn-action-sm btn-edit-sm" onclick="switchAdminTab('orders')">معالجة 👁️</button></td>
+                    <td><button class="btn-action-sm btn-edit-sm" onclick="switchAdminTab('orders')">معالجة</button></td>
                 </tr>
             `).join('');
         }
@@ -1828,14 +2121,14 @@
                     <td><small>${ord.date}</small></td>
                     <td>
                         <select onchange="updateOrderStatus('${ord.id}', this.value)" style="padding:6px; border-radius:6px; font-weight:800; border:1px solid #ccc;">
-                            <option value="طلب جديد" ${ord.status === 'طلب جديد' ? 'selected' : ''}>طلب جديد 🟡</option>
-                            <option value="قيد المعالجة" ${ord.status === 'قيد المعالجة' ? 'selected' : ''}>قيد المعالجة 🔵</option>
-                            <option value="مكتملة" ${ord.status === 'مكتملة' ? 'selected' : ''}>مكتملة 🟢</option>
-                            <option value="ملغية" ${ord.status === 'ملغية' ? 'selected' : ''}>ملغية 🔴</option>
+                            <option value="طلب جديد" ${ord.status === 'طلب جديد' ? 'selected' : ''}>طلب جديد</option>
+                            <option value="قيد المعالجة" ${ord.status === 'قيد المعالجة' ? 'selected' : ''}>قيد المعالجة</option>
+                            <option value="مكتملة" ${(ord.status === 'مكتملة' || ord.status === 'مؤكدة') ? 'selected' : ''}>مؤكدة / مكتملة</option>
+                            <option value="ملغية" ${ord.status === 'ملغية' ? 'selected' : ''}>ملغية</option>
                         </select>
                     </td>
                     <td>
-                        <button class="btn-action-sm btn-print-sm" onclick="printOrderDetails('${ord.id}')">🖨️ طباعة</button>
+                        <button class="btn-action-sm btn-print-sm" onclick="printOrderDetails('${ord.id}')">طباعة</button>
                         <button class="btn-action-sm btn-delete-sm" onclick="deleteOrder('${ord.id}')">حذف</button>
                     </td>
                 </tr>
